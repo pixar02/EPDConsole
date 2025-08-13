@@ -5,6 +5,26 @@ VisualStudioVersion = 17.3.32819.101
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chipsoft.Assignments.EPDConsole", "Chipsoft.Assignments.EPDConsole\Chipsoft.Assignments.EPDConsole.csproj", "{C3E36DFE-5F45-40C4-BCF8-CEACF7987B54}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chipsoft.Assignments.EPDConsole.Domain", "Chipsoft.Assignments.EPDConsole.Domain\Chipsoft.Assignments.EPDConsole.Domain.csproj", "{095F7B2B-D39D-4CE4-AF3A-31900F2AFC4E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{B05F5BC3-F894-42AF-8717-B2C74ACDE215}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{3E22D7AB-B17C-4726-8899-F54CBA825DF7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chipsoft.Assignments.EPDConsole.Infrastructure.DataAccess", "Chipsoft.Assignments.EPDConsole.Infrastructure.DataAccess\Chipsoft.Assignments.EPDConsole.Infrastructure.DataAccess.csproj", "{07410D22-8C36-4E32-B743-C868C5249D55}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{222F5D22-CE48-4C58-BE26-4BB2875DBB56}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chipsoft.Assignments.EDPConsole.Application.Business", "Chipsoft.Assignments.EDPConsole.Application.Business\Chipsoft.Assignments.EDPConsole.Application.Business.csproj", "{42017624-A593-4AEB-9BAB-E6C88F1ED9C1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chipsoft.Assignments.EDPConsole.Application.Contracts", "Chipsoft.Assignments.EDPConsole.Application.Contracts\Chipsoft.Assignments.EDPConsole.Application.Contracts.csproj", "{A038E42A-EAF9-47D8-9F2B-8350756A59D2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chipsoft.Assignments.EPDConsole.Enum", "Chipsoft.Assignments.EPDConsole.Enum\Chipsoft.Assignments.EPDConsole.Enum.csproj", "{917A9A1A-E89B-47FE-84EE-7EFD429B0EFE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{62F4C963-19C2-443E-8175-86E667F29A31}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chipsoft.Assignments.EPDConsole.Test.UnitTests", "Chipsoft.Assignments.EPDConsole.Test.UnitTests\Chipsoft.Assignments.EPDConsole.Test.UnitTests.csproj", "{A900AB79-E34E-47B6-A0B4-EC8B3888C6BA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,11 +35,43 @@ Global
 		{C3E36DFE-5F45-40C4-BCF8-CEACF7987B54}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C3E36DFE-5F45-40C4-BCF8-CEACF7987B54}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C3E36DFE-5F45-40C4-BCF8-CEACF7987B54}.Release|Any CPU.Build.0 = Release|Any CPU
+		{095F7B2B-D39D-4CE4-AF3A-31900F2AFC4E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{095F7B2B-D39D-4CE4-AF3A-31900F2AFC4E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{095F7B2B-D39D-4CE4-AF3A-31900F2AFC4E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{095F7B2B-D39D-4CE4-AF3A-31900F2AFC4E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{07410D22-8C36-4E32-B743-C868C5249D55}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{07410D22-8C36-4E32-B743-C868C5249D55}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{07410D22-8C36-4E32-B743-C868C5249D55}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{07410D22-8C36-4E32-B743-C868C5249D55}.Release|Any CPU.Build.0 = Release|Any CPU
+		{42017624-A593-4AEB-9BAB-E6C88F1ED9C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42017624-A593-4AEB-9BAB-E6C88F1ED9C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42017624-A593-4AEB-9BAB-E6C88F1ED9C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42017624-A593-4AEB-9BAB-E6C88F1ED9C1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A038E42A-EAF9-47D8-9F2B-8350756A59D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A038E42A-EAF9-47D8-9F2B-8350756A59D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A038E42A-EAF9-47D8-9F2B-8350756A59D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A038E42A-EAF9-47D8-9F2B-8350756A59D2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{917A9A1A-E89B-47FE-84EE-7EFD429B0EFE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{917A9A1A-E89B-47FE-84EE-7EFD429B0EFE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{917A9A1A-E89B-47FE-84EE-7EFD429B0EFE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{917A9A1A-E89B-47FE-84EE-7EFD429B0EFE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A900AB79-E34E-47B6-A0B4-EC8B3888C6BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A900AB79-E34E-47B6-A0B4-EC8B3888C6BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A900AB79-E34E-47B6-A0B4-EC8B3888C6BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A900AB79-E34E-47B6-A0B4-EC8B3888C6BA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {4DC831ED-E6E9-4CB5-A190-1D884564F3AE}
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{095F7B2B-D39D-4CE4-AF3A-31900F2AFC4E} = {B05F5BC3-F894-42AF-8717-B2C74ACDE215}
+		{07410D22-8C36-4E32-B743-C868C5249D55} = {3E22D7AB-B17C-4726-8899-F54CBA825DF7}
+		{42017624-A593-4AEB-9BAB-E6C88F1ED9C1} = {222F5D22-CE48-4C58-BE26-4BB2875DBB56}
+		{A038E42A-EAF9-47D8-9F2B-8350756A59D2} = {222F5D22-CE48-4C58-BE26-4BB2875DBB56}
+		{917A9A1A-E89B-47FE-84EE-7EFD429B0EFE} = {B05F5BC3-F894-42AF-8717-B2C74ACDE215}
+		{A900AB79-E34E-47B6-A0B4-EC8B3888C6BA} = {62F4C963-19C2-443E-8175-86E667F29A31}
 	EndGlobalSection
 EndGlobal

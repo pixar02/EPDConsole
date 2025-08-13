@@ -1,40 +1,70 @@
-﻿namespace Chipsoft.Assignments.EPDConsole
+﻿using Chipsoft.Assignments.EDPConsole.Application.Business;
+using Chipsoft.Assignments.EPDConsole.Consoles;
+using Chipsoft.Assignments.EPDConsole.Infrastructure.DataAccess;
+using MediatR;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Chipsoft.Assignments.EPDConsole
 {
     public class Program
     {
+        private static IServiceProvider _serviceProvider;
+
         //Don't create EF migrations, use the reset db option
         //This deletes and recreates the db, this makes sure all tables exist
 
-        private static void AddPatient()
+        private static async Task AddPatient()
         {
-            //Do action
+            await _serviceProvider.GetRequiredService<PatientConsole>().AddPatient();
+
             //return to show menu again.
         }
 
-        private static void ShowAppointment()
+        private static async Task ShowAppointment()
         {
+            await _serviceProvider.GetRequiredService<AppointmentConsole>().ShowAppointment();
         }
 
-        private static void AddAppointment()
+        private static async Task AddAppointment()
         {
+            await _serviceProvider.GetRequiredService<AppointmentConsole>().AddAppointment();
         }
 
-        private static void DeletePhysician()
+        private static async Task DeletePhysician()
         {
+            await _serviceProvider.GetRequiredService<DoctorConsole>().DeletePhysician();
         }
 
-        private static void AddPhysician()
+        private static async Task AddPhysician()
         {
+            await _serviceProvider.GetRequiredService<DoctorConsole>().AddPhysician();
         }
 
-        private static void DeletePatient()
+        private static async Task DeletePatient()
         {
+            await _serviceProvider.GetRequiredService<PatientConsole>().DeletePatient();
         }
 
+        private static void ResetDatabase()
+        {
+            using var scope = _serviceProvider.CreateScope();
+            var dbContext = scope.ServiceProvider.GetRequiredService<EPDDbContext>();
+            dbContext.Database.EnsureDeleted();
+            dbContext.Database.EnsureCreated();
+            Console.WriteLine("Database was reset.");
+        }
 
         #region FreeCodeForAssignment
+
         static void Main(string[] args)
         {
+            var services = new ServiceCollection();
+            services.RegisterConsoleApplication();
+            services.RegisterApplicationServices();
+            services.RegisterDataAccess();
+
+            _serviceProvider = services.BuildServiceProvider();
+
             while (ShowMenu())
             {
                 //Continue
@@ -48,6 +78,7 @@
             {
                 Console.WriteLine(line);
             }
+
             Console.WriteLine("");
             Console.WriteLine("1 - Patient toevoegen");
             Console.WriteLine("2 - Patienten verwijderen");
@@ -83,14 +114,13 @@
                     case 7:
                         return false;
                     case 8:
-                        EPDDbContext dbContext = new EPDDbContext();
-                        dbContext.Database.EnsureDeleted();
-                        dbContext.Database.EnsureCreated();
+                        ResetDatabase();
                         return true;
                     default:
                         return true;
                 }
             }
+
             return true;
         }
 

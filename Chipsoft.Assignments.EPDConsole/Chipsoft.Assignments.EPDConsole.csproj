@@ -17,4 +17,9 @@
     </None>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Chipsoft.Assignments.EDPConsole.Application.Business\Chipsoft.Assignments.EDPConsole.Application.Business.csproj" />
+    <ProjectReference Include="..\Chipsoft.Assignments.EPDConsole.Infrastructure.DataAccess\Chipsoft.Assignments.EPDConsole.Infrastructure.DataAccess.csproj" />
+  </ItemGroup>
+
 </Project>
